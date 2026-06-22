@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-[#FFFDFC] text-[#1A1A1A] font-sans antialiased selection:bg-[#FF5D8F] selection:text-white;
+  }
+  
+  h1 {
+    @apply font-cormorant font-bold text-[#1A1A1A];
+  }
+  
+  h2, h3, h4 {
+    @apply font-playfair font-semibold text-[#1A1A1A];
+  }
+}
+
+/* Glassmorphism Styles */
+.glass-nav {
+  background: rgba(255, 253, 252, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 93, 143, 0.08);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 10px 30px -10px rgba(255, 93, 143, 0.08);
+}
+
+.glass-card-pink {
+  background: rgba(255, 234, 241, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 93, 143, 0.15);
+}
+
+/* Custom Arch Image Style (For Hero section) */
+.arch-container {
+  border-radius: 9999px 9999px 24px 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px -15px rgba(255, 93, 143, 0.18);
+  border: 4px solid #FFEAF1;
+}
+
+/* Smooth Fade Up Animations */
+.animate-fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-in {
+  opacity: 0;
+  transform: scale(0.95);
+  animation: scaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Hide scrollbars but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Pulse animation for WhatsApp button */
+@keyframes custom-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 93, 143, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 12px rgba(255, 93, 143, 0);
+  }
+}
+
+.animate-custom-pulse {
+  animation: custom-pulse 2s infinite;
+}
